@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MODIFICACIONES ANGEL | Rendimiento de Precisión</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Montserrat:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c4c7c7",
+                        "on-secondary-container": "#ffdcdc",
+                        "surface-bright": "#2f3a4c",
+                        "primary": "#c9c6c5",
+                        "on-secondary-fixed": "#40000c",
+                        "tertiary-container": "#000b1a",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#313030",
+                        "inverse-primary": "#5f5e5e",
+                        "on-tertiary-fixed-variant": "#39485a",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "secondary-fixed": "#ffdada",
+                        "on-tertiary-container": "#6c7b8e",
+                        "surface-container-highest": "#2a3548",
+                        "on-background": "#d8e3fb",
+                        "tertiary": "#b9c8de",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#040e1f",
+                        "surface-container-high": "#1f2a3c",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary-fixed-variant": "#474646",
+                        "surface-container-low": "#111c2d",
+                        "on-tertiary-fixed": "#0d1c2d",
+                        "on-secondary-fixed-variant": "#920028",
+                        "tertiary-fixed": "#d4e4fa",
+                        "surface-tint": "#c9c6c5",
+                        "on-error": "#690005",
+                        "primary-container": "#0a0a0a",
+                        "secondary-container": "#cc003c",
+                        "inverse-on-surface": "#263143",
+                        "primary-fixed": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444748",
+                        "surface-container": "#152031",
+                        "background": "#081425",
+                        "inverse-surface": "#d8e3fb",
+                        "surface-variant": "#2a3548",
+                        "on-tertiary": "#233143",
+                        "surface-dim": "#081425",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "on-surface": "#d8e3fb",
+                        "secondary": "#ffb3b6",
+                        "surface": "#081425",
+                        "on-secondary": "#68001a",
+                        "on-primary-container": "#7b7979",
+                        "outline": "#8e9192",
+                        "tertiary-fixed-dim": "#b9c8de"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "label-mono": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes racing-stripe {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 40px 0;
+            }
+        }
+
+        .racing-bar {
+            background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+            background-size: 40px 40px;
+            animation: racing-stripe 1s linear infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+
+        .red-glow-hover:hover {
+            box-shadow: 0 0 20px rgba(204, 0, 60, 0.4);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-white overflow-x-hidden">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 bg-surface/50 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_0_20px_rgba(204,0,60,0.15)]"
+        id="navbar">
+        <div
+            class="flex justify-between items-center px-6 md:px-margin-desktop h-20 w-full max-w-container-max mx-auto">
+            <a class="font-headline-md text-headline-md font-black italic text-on-surface uppercase tracking-tighter"
+                href="index.html">
+                MODIFICACIONES <span class="text-secondary-container">ANGEL</span>
+            </a>
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="index.html">Inicio</a>
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="models.html#models">Modelos</a>
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="services.html#services">Servicios</a>
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="projects.html#projects">Proyectos</a>
+                <a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label-mono uppercase hover:text-secondary transition-all duration-300"
+                    href="faqs.html#faq">Preguntas Frecuentes</a>
+                <a class="bg-secondary-container text-white px-6 py-2 font-bold italic uppercase skew-x-[-10deg] hover:bg-red-700 transition-all active:scale-95"
+                    href="request-quote.html#quote">Solicitar Cotización</a>
+            </div>
+            <!-- Mobile Menu Trigger -->
+            <button class="md:hidden text-on-surface" id="mobile-menu-btn">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div class="hidden md:hidden bg-surface-container-high border-b border-outline-variant/20 flex-col p-6 gap-4"
+            id="mobile-menu">
+            <a class="font-label-mono uppercase text-lg" href="index.html">Inicio</a>
+            <a class="font-label-mono uppercase text-lg" href="models.html#models">Modelos</a>
+            <a class="font-label-mono uppercase text-lg" href="services.html#services">Servicios</a>
+            <a class="font-label-mono uppercase text-lg" href="projects.html#projects">Proyectos</a>
+            <a class="font-label-mono uppercase text-lg" href="faqs.html#faq">Preguntas Frecuentes</a>
+            <a class="bg-secondary-container text-white py-3 text-center font-black italic uppercase"
+                href="request-quote.html#quote">Solicitar Cotización</a>
+        </div>
+    </nav>
+    <div class="h-20"></div>
+    <!-- FAQ Accordion -->
+    <section class="py-24 bg-surface-container-low px-6 md:px-margin-desktop" id="faq">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-headline-lg text-headline-lg italic mb-12 text-center">CONSULTAS <span
+                    class="text-secondary-container">FRECUENTES</span></h2>
+            <div class="space-y-4">
+                <div class="faq-item border border-outline-variant/20 bg-surface-container">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left group">
+                        <span class="font-headline-md text-headline-md italic uppercase">¿El tuning anulará mi
+                            garantía?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="p-6 pt-0 text-on-surface-variant">Las modificaciones estándar de ECU pueden afectar
+                            las garantías del motor. Sin embargo, ofrecemos paquetes de tuning especializados que se
+                            integran con proveedores de seguros secundarios para mantener tu vehículo protegido.</p>
+                    </div>
+                </div>
+                <div class="faq-item border border-outline-variant/20 bg-surface-container">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left group">
+                        <span class="font-headline-md text-headline-md italic uppercase">¿Cuál es el tiempo de entrega
+                            para la Etapa 1?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="p-6 pt-0 text-on-surface-variant">Las optimizaciones de software de la Etapa 1 suelen
+                            tomar de 2 a 4 horas. Las modificaciones de hardware dependen de la disponibilidad de
+                            componentes, pero normalmente promedian entre 48 y 72 horas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest py-12 border-t border-outline-variant/10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-6 md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="md:col-span-1">
+                <a class="font-headline-md text-headline-md font-black italic text-on-surface uppercase mb-4 block"
+                    href="index.html">MODIFICACIONES <span class="text-secondary-container">ANGEL</span></a>
+                <p class="text-on-surface-variant text-sm max-w-xs">Excelencia en rendimiento y diseño automotriz. Hecho
+                    para quienes se niegan a permanecer de fábrica.</p>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="font-label-mono text-secondary mb-4 uppercase text-sm">Enlaces Rápidos</h4>
+                <ul class="space-y-2 text-on-surface-variant text-sm">
+                    <li><a class="hover:text-secondary transition-colors" href="models.html#models">Modelos</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="services.html#services">Servicios</a>
+                    </li>
+                    <li><a class="hover:text-secondary transition-colors" href="projects.html#projects">Centro de
+                            Proyectos</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="faqs.html#faq">Preguntas de Soporte</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="font-label-mono text-secondary mb-4 uppercase text-sm">Corporativo</h4>
+                <ul class="space-y-2 text-on-surface-variant text-sm">
+                    <li><a class="hover:text-secondary transition-colors" href="#">Política de Privacidad</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="#">Términos de Servicio</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="#">Portal de Concesionarios</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="#">Kit de Prensa</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="font-label-mono text-secondary mb-4 uppercase text-sm">Transmisión</h4>
+                <div class="flex gap-4 mb-6">
+                    <a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-secondary-container hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined">share</span></a>
+                    <a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-secondary-container hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined">chat</span></a>
+                    <a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-secondary-container hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined">video_library</span></a>
+                </div>
+                <p class="text-[10px] text-on-surface-variant/50 font-label-mono uppercase tracking-widest">©
+                    2024MODIFICACIONES ANGEL. INGENIERÍA DE PRECISIÓN.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Back to Top -->
+    <button
+        class="fixed bottom-8 right-8 w-12 h-12 bg-secondary-container text-white flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50"
+        id="back-to-top">
+        <span class="material-symbols-outlined">north</span>
+    </button>
+    <script>
+        // Reveal on Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Sticky Navbar Transition
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2', 'bg-surface/90');
+                navbar.classList.remove('h-20');
+            } else {
+                navbar.classList.remove('py-2', 'bg-surface/90');
+                navbar.classList.add('h-20');
+            }
+
+            // Back to Top Button
+            const backToTop = document.getElementById('back-to-top');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                backToTop.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // FAQ Accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('.material-symbols-outlined');
+
+                // Close others
+                document.querySelectorAll('.faq-content').forEach(c => {
+                    if (c !== content) c.style.maxHeight = '0';
+                });
+                document.querySelectorAll('.faq-toggle .material-symbols-outlined').forEach(i => {
+                    if (i !== icon) i.style.transform = 'rotate(0deg)';
+                });
+
+                if (content.style.maxHeight === '0px' || content.style.maxHeight === '') {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.style.maxHeight = '0';
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

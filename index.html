@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MODIFICACIONES ANGEL | Rendimiento de Precisión</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Montserrat:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c4c7c7",
+                        "on-secondary-container": "#ffdcdc",
+                        "surface-bright": "#2f3a4c",
+                        "primary": "#c9c6c5",
+                        "on-secondary-fixed": "#40000c",
+                        "tertiary-container": "#000b1a",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#313030",
+                        "inverse-primary": "#5f5e5e",
+                        "on-tertiary-fixed-variant": "#39485a",
+                        "secondary-fixed-dim": "#ffb3b6",
+                        "secondary-fixed": "#ffdada",
+                        "on-tertiary-container": "#6c7b8e",
+                        "surface-container-highest": "#2a3548",
+                        "on-background": "#d8e3fb",
+                        "tertiary": "#b9c8de",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#040e1f",
+                        "surface-container-high": "#1f2a3c",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary-fixed-variant": "#474646",
+                        "surface-container-low": "#111c2d",
+                        "on-tertiary-fixed": "#0d1c2d",
+                        "on-secondary-fixed-variant": "#920028",
+                        "tertiary-fixed": "#d4e4fa",
+                        "surface-tint": "#c9c6c5",
+                        "on-error": "#690005",
+                        "primary-container": "#0a0a0a",
+                        "secondary-container": "#cc003c",
+                        "inverse-on-surface": "#263143",
+                        "primary-fixed": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#444748",
+                        "surface-container": "#152031",
+                        "background": "#081425",
+                        "inverse-surface": "#d8e3fb",
+                        "surface-variant": "#2a3548",
+                        "on-tertiary": "#233143",
+                        "surface-dim": "#081425",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "on-surface": "#d8e3fb",
+                        "secondary": "#ffb3b6",
+                        "surface": "#081425",
+                        "on-secondary": "#68001a",
+                        "on-primary-container": "#7b7979",
+                        "outline": "#8e9192",
+                        "tertiary-fixed-dim": "#b9c8de"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "label-mono": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes racing-stripe {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 40px 0;
+            }
+        }
+
+        .racing-bar {
+            background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+            background-size: 40px 40px;
+            animation: racing-stripe 1s linear infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+
+        .red-glow-hover:hover {
+            box-shadow: 0 0 20px rgba(204, 0, 60, 0.4);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-white overflow-x-hidden">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 bg-surface/50 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_0_20px_rgba(204,0,60,0.15)]"
+        id="navbar">
+        <div
+            class="flex justify-between items-center px-6 md:px-margin-desktop h-20 w-full max-w-container-max mx-auto">
+            <a class="font-headline-md text-headline-md font-black italic text-on-surface uppercase tracking-tighter"
+                href="index.html">
+                MODIFICACIONES <span class="text-secondary-container">ANGEL</span>
+            </a>
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="index.html">Inicio</a>
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="models.html">Modelos</a>
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="services.html">Servicios</a>
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="projects.html">Proyectos</a>
+                <a class="text-on-surface-variant font-medium uppercase font-label-mono hover:text-secondary transition-all duration-300"
+                    href="faqs.html">Preguntas Frecuentes</a>
+                <a class="bg-secondary-container text-white px-6 py-2 font-bold italic uppercase skew-x-[-10deg] hover:bg-red-700 transition-all active:scale-95"
+                    href="request-quote.html#quote">Solicitar Cotización</a>
+            </div>
+            <!-- Mobile Menu Trigger -->
+            <button class="md:hidden text-on-surface" id="mobile-menu-btn">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div class="hidden md:hidden bg-surface-container-high border-b border-outline-variant/20 flex-col p-6 gap-4"
+            id="mobile-menu">
+            <a class="font-label-mono uppercase text-lg" href="index.html">Inicio</a>
+            <a class="font-label-mono uppercase text-lg" href="models.html">Modelos</a>
+            <a class="font-label-mono uppercase text-lg" href="services.html">Servicios</a>
+            <a class="font-label-mono uppercase text-lg" href="projects.html">Proyectos</a>
+            <a class="font-label-mono uppercase text-lg" href="faqs.html">Preguntas Frecuentes</a>
+            <a class="bg-secondary-container text-white py-3 text-center font-black italic uppercase"
+                href="request-quote.html#quote">Solicitar Cotización</a>
+        </div>
+    </nav>
+    <div class="h-20"></div>
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent z-10"></div>
+            <div class="w-full h-full bg-cover bg-center scale-110"
+                data-alt="Un auto deportivo de lujo de alto rendimiento con tuning de cuerpo ancho agresivo, acabado en fibra de carbono mate y acentos LED rojos brillantes, estacionado en una pista de carreras de asfalto mojado por la lluvia durante la noche. La iluminación es cinematográfica, con reflejos intensos y una atmósfera de alto contraste que refleja una estética profesional de tuning automotriz."
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-UmACApd6C4rWcuARKkPBO1ob1LXrRH1m5cgK4NLwyhbpECY2lSwaP213lzH77MnLoyyTOnzPtrBUAJndHMZpPyxmvptaWjboPO5gJMtEyT5ohfG6OzXBdLkekzaVRcerNnhvKPW3mem2brE_3S8ueuds8AcdAz36f8E4bgz5g6oLrqzpjQ5xLXNn1GFSuVwsSj8w3J0NG01mMZW5nSyqOeVBEdPEbXQ2xcjyQg8g7HOt6vpIGw')">
+            </div>
+        </div>
+        <div class="relative z-20 px-6 md:px-margin-desktop max-w-container-max mx-auto w-full">
+            <div class="max-w-3xl reveal">
+                <h1 class="font-display-lg text-display-lg text-white italic mb-6 leading-none">INGENIERÍA <br /><span
+                        class="text-secondary-container">DE PRECISIÓN.</span></h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">Desbloqueando todo el
+                    potencial de tu máquina mediante diagnósticos de vanguardia, materiales de grado aeroespacial y
+                    pruebas de rendimiento incansables.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a class="bg-secondary-container text-white px-10 py-4 font-black italic uppercase skew-x-[-10deg] text-xl hover:bg-red-700 transition-all red-glow-hover"
+                        href="models.html#models">Ver Modelos</a>
+                    <a class="border-2 border-outline text-white px-10 py-4 font-black italic uppercase skew-x-[-10deg] text-xl hover:bg-white hover:text-black transition-all"
+                        href="request-quote.html#quote">Solicitar Cotización</a>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Telemetry -->
+        <div
+            class="absolute bottom-10 right-margin-desktop hidden lg:block font-label-mono text-xs text-secondary-container/50 reveal">
+            <p>RPM: 8.4K [MÁX]</p>
+            <p>PRESIÓN TURBO: 2.4 BAR</p>
+            <p>TEMP: ÓPTIMA</p>
+            <div class="flex gap-1 mt-2">
+                <div class="w-1 h-1 bg-secondary-container animate-pulse"></div>
+                <div class="w-1 h-1 bg-secondary-container animate-pulse delay-75"></div>
+                <div class="w-1 h-1 bg-secondary-container animate-pulse delay-150"></div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-24 bg-surface-container-lowest">
+        <div
+            class="max-w-container-max mx-auto px-6 md:px-margin-desktop flex flex-col md:flex-row gap-16 items-center">
+            <div class="w-full md:w-1/2 reveal">
+                <div class="aspect-video w-full bg-cover bg-center rounded-lg border border-outline-variant/30 shadow-2xl"
+                    data-alt="El interior de un taller de tuning automotriz de alta tecnología e impecable, con pisos de concreto pulido, iluminación cenital de grado quirúrgico y varios autos deportivos de alta gama sobre elevadores hidráulicos. Mecánicos profesionales con ropa negra de la marca trabajan meticulosamente en un bloque de motor usando herramientas digitales avanzadas, encarnando el compromiso de la marca con la precisión y la excelencia."
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6EzTEnXR604QT4405AipbuDOtenWDYUHyvdMtbw30Yov-ESug6ThSrd8uDXQvlDXfQrODKUCJIC5LdlbXcmmH2arKGcYueIyw3td-EwYDI_IDPIQA2XlosJ_e31hKHh0_MVxHSziz9ixqupw8oQdLQlwFAnseJrkMp5Li0wA7mlDb73Iuefuer3C2W7spfz-mGhXejzhCUSKbn2qbs3uuUmuKucAMmYhVpg0NYKU7xtp4HTAsFA')">
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 reveal">
+                <span class="text-secondary-container font-label-mono uppercase tracking-widest mb-4 block">Nuestro
+                    ADN</span>
+                <h2 class="font-headline-lg text-headline-lg italic mb-6">REDEFINIENDO LOS LÍMITES DEL RENDIMIENTO</h2>
+                <p class="font-body-md text-on-surface-variant mb-6">En Modificaiones Angel, no solo modificamos autos;
+                    los reingeniamos. Nuestra visión es fusionar la frontera entre la legalidad en la calle y el dominio
+                    en pista, asegurando que cada componente que instalamos potencie el alma de la máquina.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">check_circle</span>
+                        <span>Materiales de Grado Aeroespacial e Integración de Compuestos</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-secondary-container">check_circle</span>
+                        <span>Mapeo de ECU Propietario y Análisis de Telemetría</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Services Teaser -->
+    <section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 reveal">
+            <div>
+                <span class="text-secondary-container font-label-mono uppercase tracking-widest mb-2 block">Lo que
+                    hacemos</span>
+                <h2 class="font-headline-lg text-headline-lg italic">DISCIPLINAS <span
+                        class="text-secondary-container">PRINCIPALES</span></h2>
+            </div>
+            <a class="border-2 border-outline text-white px-8 py-3 font-black italic uppercase skew-x-[-10deg] hover:bg-white hover:text-black transition-all whitespace-nowrap"
+                href="services.html">Ver Todos los Servicios</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            <div
+                class="bg-surface-container p-8 border border-outline-variant/20 hover:border-secondary-container transition-all group reveal red-glow-hover">
+                <span
+                    class="material-symbols-outlined text-5xl text-secondary-container mb-6 group-hover:scale-110 transition-transform">format_paint</span>
+                <h3 class="font-headline-md text-headline-md mb-2">PINTURA</h3>
+                <p class="text-on-surface-variant text-sm">Acabados de metal líquido y protección cerámica.</p>
+            </div>
+            <div
+                class="bg-surface-container p-8 border border-outline-variant/20 hover:border-secondary-container transition-all group reveal red-glow-hover">
+                <span
+                    class="material-symbols-outlined text-5xl text-secondary-container mb-6 group-hover:scale-110 transition-transform">precision_manufacturing</span>
+                <h3 class="font-headline-md text-headline-md mb-2">KITS DE CARROCERÍA</h3>
+                <p class="text-on-surface-variant text-sm">Aerodinámica widebody diseñada en túneles de viento.</p>
+            </div>
+            <div
+                class="bg-surface-container p-8 border border-outline-variant/20 hover:border-secondary-container transition-all group reveal red-glow-hover">
+                <span
+                    class="material-symbols-outlined text-5xl text-secondary-container mb-6 group-hover:scale-110 transition-transform">settings_input_component</span>
+                <h3 class="font-headline-md text-headline-md mb-2">SUSPENSIÓN</h3>
+                <p class="text-on-surface-variant text-sm">Coilovers de especificación de carreras.</p>
+            </div>
+            <div
+                class="bg-surface-container p-8 border border-outline-variant/20 hover:border-secondary-container transition-all group reveal red-glow-hover">
+                <span
+                    class="material-symbols-outlined text-5xl text-secondary-container mb-6 group-hover:scale-110 transition-transform">mode_fan</span>
+                <h3 class="font-headline-md text-headline-md mb-2">ESCAPE</h3>
+                <p class="text-on-surface-variant text-sm">Colectores de titanio y sistemas con control de válvulas.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Models Teaser -->
+    <section class="py-24 bg-surface-container-low">
+        <div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 reveal">
+                <div>
+                    <span class="text-secondary-container font-label-mono uppercase tracking-widest mb-2 block">Nuestro
+                        trabajo</span>
+                    <h2 class="font-headline-lg text-headline-lg italic">GALERÍA DE <span
+                            class="text-secondary-container">ESPECÍMENES</span></h2>
+                </div>
+                <a class="bg-secondary-container text-white px-8 py-3 font-black italic uppercase skew-x-[-10deg] hover:bg-red-700 transition-all whitespace-nowrap"
+                    href="models.html">Ver Todos los Modelos</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="reveal">
+                    <div class="relative group overflow-hidden bg-black aspect-square mb-4">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                            data-alt="Un profile view de un auto deportivo japonés modificado con un gran alerón trasero, en pintura carmesí metálica con acentos de fibra de carbono."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZprUIOwkTy0b4YQsZ0qqzRlqUIMfCBfrx_0XR0okBC5GNyDg04rk652zI2SFb84oduOWWYrVOhf_f3ZQbRtwTilvxpPHRpTW2oghKWb_FEQYogCbkLp4kh2ITm4PO6-WQTRs4QFnUh8jDuqnibJ59d7yFSMuzYfF2aqJTdDgAFsQkyEY9YLyd8YG-fUKoBzcy_asYo7WNDbDo09a_l_0Oq0vOP12wd767cou7cUg6Z2CZYiXShQ" />
+                    </div>
+                    <h3 class="font-headline-md text-headline-md uppercase italic">Raptor GTR</h3>
+                    <p class="font-label-mono text-sm text-secondary-container">NISSAN • 2023 • RENDIMIENTO</p>
+                </div>
+                <div class="reveal">
+                    <div class="relative group overflow-hidden bg-black aspect-square mb-4">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                            data-alt="Un superdeportivo eléctrico futurista con kit de carrocería ancha personalizado y pintura gris fantasma mate."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFbVpyc5q7sZPu5rM7WlAl1hXsqPPog8PNcHFdt-w-4MWJPebyqbvg-xeNEnqbLZcgSzIp-QVnaObEswZvFcMEB3ysBJ6X0kTTtGN-iRqhwIMHRRjqIMPNLwzZOKzKhjy-bPN47DcxPIA41KLDrAdNlUA3GJd7JA2pbKfY_Y7_GC1Fr-RlE_gRYvg-TGiUNOrVolQ-oA0LzCcXV6FcbcR3HH-SoSbMkDQZvw8MQUeqAEBRboNlyQ" />
+                    </div>
+                    <h3 class="font-headline-md text-headline-md uppercase italic">Silver Phantom</h3>
+                    <p class="font-label-mono text-sm text-secondary-container">PORSCHE • 2022 • ESTÉTICA</p>
+                </div>
+                <div class="reveal">
+                    <div class="relative group overflow-hidden bg-black aspect-square mb-4">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                            data-alt="Cabina de un gran turismo de lujo con acabado de fibra de carbono y una instalación de audio de alta gama."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9ndl5SVzn7DVTdxY_cSMfSrVeNwH19CCYyxcJcxchLI7SU3mGuzuLyJMq1X2DF4Howp0M7g3JwN6C6_IENVMOauRJ5irwPwuxutol7yZOKuc-0xfh2BRocdy62zDhFr_1ur45m87jBPho96iYL1VbdyDW-S1GfbHcmepTXuNPgnijOxZgMKlmKu4iLD6UxE_EGWXv8LJjjufRByj6dNxXQAJTYbtSAKuV6ZnadFNxBZPW4mp3-A" />
+                    </div>
+                    <h3 class="font-headline-md text-headline-md uppercase italic">Sonic Vanguard</h3>
+                    <p class="font-label-mono text-sm text-secondary-container">BMW • 2024 • AUDIO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Projects Teaser -->
+    <section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 reveal">
+            <div>
+                <span class="text-secondary-container font-label-mono uppercase tracking-widest mb-2 block">En el taller
+                    ahora</span>
+                <h2 class="font-headline-lg text-headline-lg italic">PROYECTOS <span
+                        class="text-secondary-container">ACTIVOS</span></h2>
+            </div>
+            <a class="border-2 border-outline text-white px-8 py-3 font-black italic uppercase skew-x-[-10deg] hover:bg-white hover:text-black transition-all whitespace-nowrap"
+                href="projects.html">Ver Todos los Proyectos</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+            <div class="bg-surface-container-high p-8 border-l-4 border-secondary-container reveal">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-headline-md text-headline-md italic uppercase">Proyecto 001 - Mustang GT</h3>
+                    <span class="font-label-mono text-secondary-container">EN PROGRESO</span>
+                </div>
+                <div class="relative h-4 bg-surface-container-lowest overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 h-full bg-secondary-container racing-bar transition-all duration-1000 w-[80%]">
+                    </div>
+                </div>
+                <div class="flex justify-between mt-2 font-label-mono text-xs">
+                    <span>ETAPA 4/5</span>
+                    <span>80% COMPLETADO</span>
+                </div>
+            </div>
+            <div class="bg-surface-container-high p-8 border-l-4 border-outline reveal">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-headline-md text-headline-md italic uppercase">Proyecto 042 - Supra MKV</h3>
+                    <span class="font-label-mono text-on-surface-variant">EN ESPERA</span>
+                </div>
+                <div class="relative h-4 bg-surface-container-lowest overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 h-full bg-secondary-container racing-bar transition-all duration-1000 w-[35%]">
+                    </div>
+                </div>
+                <div class="flex justify-between mt-2 font-label-mono text-xs">
+                    <span>ETAPA 1/5</span>
+                    <span>35% COMPLETADO</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+        <h2 class="font-headline-lg text-headline-lg italic mb-12 text-center">VEREDICTOS <span
+                class="text-secondary-container">DE INGENIERÍA</span></h2>
+        <div class="flex gap-8 transition-transform duration-500 cursor-grab active:cursor-grabbing"
+            id="testimonial-slider">
+            <div
+                class="min-w-full md:min-w-[400px] bg-surface-container-high p-8 border border-outline-variant/20 flex flex-col justify-between">
+                <div>
+                    <div class="flex text-secondary-container mb-4">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="italic text-lg mb-6">"Modificaiones Angel transformó mi auto de uso diario en una bestia
+                        lista para pista sin sacrificar la fiabilidad. El enfoque basado en telemetría es lo que los
+                        distingue."</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center font-bold">
+                        M.S</div>
+                    <div>
+                        <p class="font-bold uppercase italic">Marcus Sterling</p>
+                        <p class="text-xs text-on-surface-variant font-label-mono">DUEÑO DE GT3 RS</p>
+                    </div>
+                </div>
+            </div>
+            <!-- More Testimonials (Cloned for Slider) -->
+            <div
+                class="min-w-full md:min-w-[400px] bg-surface-container-high p-8 border border-outline-variant/20 flex flex-col justify-between">
+                <div>
+                    <div class="flex text-secondary-container mb-4">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="italic text-lg mb-6">"El nivel de detalle en la integración del widebody fue una locura.
+                        Se ve de fábrica, pero actúa letal. La mejor casa de tuning de la costa."</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center font-bold">
+                        D.K</div>
+                    <div>
+                        <p class="font-bold uppercase italic">David Kessler</p>
+                        <p class="text-xs text-on-surface-variant font-label-mono">M4 COMPETITION</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Teaser -->
+    <section class="py-24 bg-surface-container-low px-6 md:px-margin-desktop">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span
+                    class="text-secondary-container font-label-mono uppercase tracking-widest mb-2 block">¿Dudas?</span>
+                <h2 class="font-headline-lg text-headline-lg italic">CONSULTAS <span
+                        class="text-secondary-container">FRECUENTES</span></h2>
+            </div>
+            <div class="space-y-4">
+                <div class="border border-outline-variant/20 bg-surface-container p-6 reveal">
+                    <span class="font-headline-md text-headline-md italic uppercase">¿El tuning anulará mi
+                        garantía?</span>
+                </div>
+                <div class="border border-outline-variant/20 bg-surface-container p-6 reveal">
+                    <span class="font-headline-md text-headline-md italic uppercase">¿Cuál es el tiempo de entrega para
+                        la Etapa 1?</span>
+                </div>
+            </div>
+            <div class="text-center mt-10 reveal">
+                <a class="bg-secondary-container text-white px-10 py-4 font-black italic uppercase skew-x-[-10deg] hover:bg-red-700 transition-all inline-block"
+                    href="faqs.html">Ver Todas las Preguntas</a>
+            </div>
+        </div>
+    </section>
+    <!-- Contact & Map Section -->
+    <section class="py-24 grid grid-cols-1 md:grid-cols-2">
+        <div class="bg-surface-container-high p-12 md:p-24 flex flex-col justify-center">
+            <h2 class="font-headline-lg text-headline-lg italic mb-8">CENTRO DE <span
+                    class="text-secondary-container">MANDO</span></h2>
+            <div class="space-y-8">
+                <div class="flex items-center gap-6">
+                    <span class="material-symbols-outlined text-4xl text-secondary-container">location_on</span>
+                    <div>
+                        <p class="font-bold uppercase italic">Sede Central</p>
+                        <p class="text-on-surface-variant"> Puno - Perú
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="material-symbols-outlined text-4xl text-secondary-container">call</span>
+                    <div>
+                        <p class="font-bold uppercase italic">Línea Directa</p>
+                        <p class="text-on-surface-variant">+51 958181795</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="material-symbols-outlined text-4xl text-secondary-container">schedule</span>
+                    <div>
+                        <p class="font-bold uppercase italic">Horario de Operación</p>
+                        <p class="text-on-surface-variant">Lun - Sáb: 08:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="h-[500px] bg-outline-variant/10 relative">
+            <!-- Simulated Map -->
+            <iframe
+                        src="https://maps.google.com/maps?q=Puno,Perú&z=15&output=embed"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+            <div class="absolute inset-0 flex items-center justify-center" data-location="Los Angeles" style="">
+                <div class="w-8 h-8 bg-secondary-container rounded-full animate-ping absolute"></div>
+                <div class="w-4 h-4 bg-secondary-container rounded-full relative z-10 border-2 border-white"></div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest py-12 border-t border-outline-variant/10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-6 md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="md:col-span-1">
+                <a class="font-headline-md text-headline-md font-black italic text-on-surface uppercase mb-4 block"
+                    href="index.html">MODIFICACIONES <span class="text-secondary-container">ANGEL</span></a>
+                <p class="text-on-surface-variant text-sm max-w-xs">Excelencia en rendimiento y diseño automotriz. Hecho
+                    para quienes se niegan a permanecer de fábrica.</p>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="font-label-mono text-secondary mb-4 uppercase text-sm">Enlaces Rápidos</h4>
+                <ul class="space-y-2 text-on-surface-variant text-sm">
+                    <li><a class="hover:text-secondary transition-colors" href="models.html#models">Modelos</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="services.html#services">Servicios</a>
+                    </li>
+                    <li><a class="hover:text-secondary transition-colors" href="projects.html#projects">Centro de
+                            Proyectos</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="faqs.html#faq">Preguntas de Soporte</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="font-label-mono text-secondary mb-4 uppercase text-sm">Corporativo</h4>
+                <ul class="space-y-2 text-on-surface-variant text-sm">
+                    <li><a class="hover:text-secondary transition-colors" href="#">Política de Privacidad</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="#">Términos de Servicio</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="#">Portal de Concesionarios</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="#">Kit de Prensa</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="font-label-mono text-secondary mb-4 uppercase text-sm">Transmisión</h4>
+                <div class="flex gap-4 mb-6">
+                    <a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-secondary-container hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined">share</span></a>
+                    <a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-secondary-container hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined">chat</span></a>
+                    <a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-secondary-container hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined">video_library</span></a>
+                </div>
+                <p class="text-[10px] text-on-surface-variant/50 font-label-mono uppercase tracking-widest">© 2024
+                    MODIFICAIONES ANGEL. INGENIERÍA DE PRECISIÓN.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Back to Top -->
+    <button
+        class="fixed bottom-8 right-8 w-12 h-12 bg-secondary-container text-white flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50"
+        id="back-to-top">
+        <span class="material-symbols-outlined">north</span>
+    </button>
+    <script>
+        // Reveal on Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Sticky Navbar Transition
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2', 'bg-surface/90');
+                navbar.classList.remove('h-20');
+            } else {
+                navbar.classList.remove('py-2', 'bg-surface/90');
+                navbar.classList.add('h-20');
+            }
+
+            // Back to Top Button
+            const backToTop = document.getElementById('back-to-top');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                backToTop.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Simple Horizontal Slider for Testimonials
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        const slider = document.getElementById('testimonial-slider');
+
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+        slider.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body>
+
+</html>
